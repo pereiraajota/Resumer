@@ -1,6 +1,7 @@
 import re
+from youtube_transcript_api import YouTubeTranscriptApi
 
-def get_id(link: str) -> str | None:
+def get_id(link: str) -> tuple[bool, str]:
 
     # cria a expressão que desejamos procurar dentro da string por re
     #               -         parte 1                       - -        parte 2             -
@@ -17,3 +18,31 @@ def get_id(link: str) -> str | None:
         return match.group(1)
     # se não achar o padrão retorna None
     return None
+
+def get_transciption(link: str) -> str:
+
+    # tenta obter o link por meio da função 'get_id'
+    id_video = get_id(link)
+
+    # se a função não conseguir extrair o id do vídeo, já acusa aqui
+    if not id_video:
+        return f'Link inválido.'
+    
+    try:
+        # busca a legenda por meio da API mandando o id do vídeo e as linguagens que podem estar
+        list_legend = YouTubeTranscriptApi.get_transcript(id_video, languages=['pt', 'en'])
+        #                                   se quiser outras linguagens, adicionar aqui ˆ
+
+        # com base no retorno da API (que é por meio de dicionários), precisamos unir apenas o campo texto deles
+        full_legend = ' '.join([bloco['text'] for bloco in list_legend])
+
+        # verifica se a legenda completa está vazia, e se estiver, retorna inválido
+        if not full_legend.strip():
+            return False, f'Transcrição inválida.'
+        
+        # retorna a legenda completa
+        return True, full_legend
+    
+    # caso algo dê muito errado
+    except Exception as e:
+        return f'Erro ao obter a legenda: {e}.'
