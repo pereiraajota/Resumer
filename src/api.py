@@ -1,18 +1,14 @@
 import os
-import google.generativeai as genai
+from google import genai
 from dotenv import load_dotenv
 
 load_dotenv()
 
-# Configurando a API com a chave que o sistema pegou de .env por meio de OS
-#                       os.getenv(<chave>)
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client()
 
 def generate_summary(text: str):
     
     try:
-        # instanciar o modelo que o Gemini vai usar
-        model = genai.GenerativeModel('gemini-1.5-flash')
 
         # criar o prompt para mandar a IA
         prompt = 'Faça um resumo - em português - de forma estruturada,\n' \
@@ -20,7 +16,10 @@ def generate_summary(text: str):
                 f'Do seguinte texto: {text}'
 
         # envia o prompt e espera a resposta
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model="gemini-1.5-flash",
+            contents=prompt,
+        )
 
         # retorna apenas o texto da resposta da IA
         return response.text
