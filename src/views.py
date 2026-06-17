@@ -5,7 +5,7 @@ from rich.panel import Panel
 # Instanciamos o objeto Console que controla a mágica das cores e caixas
 console = Console()
 
-def solicitar_link_usuario() -> str:
+def get_link() -> str:
     # O console.input aceita cores. [bold purple] deixa o texto em negrito e roxo.
     console.print("\n[bold purple]🤖 ASSISTENTE DE RESUMOS DE VÍDEO[/bold purple]", justify="center")
     console.print("[dim]Insira um link do YouTube para gerar o resumo através de IA[/dim]\n", justify="center")
@@ -13,9 +13,9 @@ def solicitar_link_usuario() -> str:
     link = console.input("[bold cyan]🔗 Cole a URL do vídeo aqui: [/bold cyan]")
     return link.strip()
 
-def exibir_resumo_formatado(texto_resumo: str):
+def show_summary(text: str):
     # Convertemos o texto bruto do Gemini em um objeto Markdown do Rich
-    conteudo_markdown = Markdown(texto_resumo)
+    conteudo_markdown = Markdown(text)
     
     # Criamos um Painel (uma caixa estilizada) para colocar o resumo dentro
     painel = Panel(
@@ -29,6 +29,6 @@ def exibir_resumo_formatado(texto_resumo: str):
     console.print(painel)
     console.print("\n")
 
-def exibir_mensagem_erro(mensagem: str):
+def show_error(message: str):
     # Uma função utilitária para exibir erros de forma destacada em vermelho
-    console.print(f"\n[bold red]❌ {mensagem}[/bold red]\n")
+    console.print(f"\n[bold red]❌ {message}[/bold red]\n")
