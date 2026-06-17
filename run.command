@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 echo "🚀 Iniciando o Assistente de Resumos..."
 
 # 1. Ativa o ambiente virtual do seu projeto
-source .venv/bin/activate
+source venv/bin/activate
 
 # 2. Executa o programa principal
 python3 main.py
