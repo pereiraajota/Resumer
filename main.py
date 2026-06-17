@@ -1,7 +1,9 @@
 from src.views import get_link, show_summary, show_error
-from src.service import get_transciption
+from src.service import get_transcription
 from src.api import generate_summary
 from rich.console import Console
+
+console = Console()
 
 def main():
 
@@ -11,14 +13,14 @@ def main():
         show_error('Nenhum link encontrado.')
         return
     
-    with Console.status("[bold green]Baixando legenda do YouTube...[/bold green]"):
-        sucess, content = get_transciption(link)
+    with console.status("[bold green]Baixando legenda do YouTube...[/bold green]"):
+        sucess, content = get_transcription(link)
 
     if not sucess:
         show_error(content)
         return
 
-    with Console.status("[bold magenta]IA gerando o resumo... (isso pode levar alguns segundos)[/bold magenta]"):
+    with console.status("[bold magenta]IA gerando o resumo... (isso pode levar alguns segundos)[/bold magenta]"):
         summary = generate_summary(content)
 
     show_summary(summary)
